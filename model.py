@@ -19,8 +19,38 @@ def shuffle_xy(X, y, seed=None):
 
     return X[indices], y[indices]
 
-# Step 2 - split_train_val_test (not yet solved)
-# TODO: implement
+# Step 2 - split_train_val_test
+def split_train_val_test(X, y, train_frac=0.6, val_frac=0.2):
+    X = np.asarray(X)
+    y = np.asarray(y)
+
+    if X.shape[0] != y.shape[0]:
+        raise ValueError("X and y must have the same number of samples")
+
+    if not 0 < train_frac < 1:
+        raise ValueError("train_frac must be between 0 and 1")
+
+    if not 0 <= val_frac < 1:
+        raise ValueError("val_frac must be between 0 and 1")
+
+    if train_frac + val_frac > 1:
+        raise ValueError("train_frac + val_frac cannot exceed 1")
+
+    n = X.shape[0]
+
+    train_end = int(n * train_frac)
+    val_end = train_end + int(n * val_frac)
+
+    X_train = X[:train_end]
+    y_train = y[:train_end]
+
+    X_val = X[train_end:val_end]
+    y_val = y[train_end:val_end]
+
+    X_test = X[val_end:]
+    y_test = y[val_end:]
+
+    return X_train, y_train, X_val, y_val, X_test, y_test
 
 # Step 3 - compute_feature_stats (not yet solved)
 # TODO: implement
