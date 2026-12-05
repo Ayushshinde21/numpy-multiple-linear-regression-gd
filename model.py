@@ -63,8 +63,13 @@ def compute_feature_stats(X):
 
     return mean, std
 
-# Step 4 - standardize_features (not yet solved)
-# TODO: implement
+# Step 4 - standardize_features
+def standardize_features(X, mean, std):
+    X = np.asarray(X, dtype=float)
+    mean = np.asarray(mean, dtype=float)
+    std = np.asarray(std, dtype=float)
+
+    return (X - mean) / std
 
 # Step 5 - add_bias_column (not yet solved)
 # TODO: implement
